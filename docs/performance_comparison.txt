@@ -1,0 +1,85 @@
+========================================
+Performance Comparison: Standalone vs Fast Tongsuo
+Date: 2025年 12月 30日 星期二 09:44:28 CST
+========================================
+
+Test Configuration:
+  - Iterations for standalone: 10000
+  - Duration for Tongsuo: 3 seconds
+
+========================================
+Part 1: Standalone Implementation
+========================================
+
+Running standalone benchmarks...
+=========================================
+   Standalone SM2/3/4 Benchmark Suite    
+=========================================
+
+Benchmarking SM3 (8KB blocks, 10000 loops)...
+  Time: 0.3076 s
+  Throughput: 253.97 MB/s
+
+Benchmarking SM4 Encrypt (8KB blocks, 10000 loops)...
+  Time: 0.9360 s
+  Throughput: 83.46 MB/s
+
+Benchmarking SM2 Key Generation (100 loops)...
+  Ops/sec: 14983.52
+Benchmarking SM2 Sign (100 loops)...
+  Ops/sec: 6865.77
+Benchmarking SM2 Verify (100 loops)...
+  Ops/sec: 4223.51
+
+Done.
+
+========================================
+Part 2: Fast Tongsuo (Optimized Build)
+========================================
+
+--- SM2 Sign Performance ---
+Doing 256 bits sign CurveSM2's for 3s: 7223 256 bits CurveSM2 signs in 3.00s 
+Doing 256 bits verify CurveSM2's for 3s: 7776 256 bits CurveSM2 verify in 3.00s
+                              sign    verify    sign/s verify/s
+
+--- SM3 Hash Performance ---
+Doing sm3 for 3s on 16 size blocks: 6107241 sm3's in 3.00s
+Doing sm3 for 3s on 64 size blocks: 4093346 sm3's in 3.00s
+Doing sm3 for 3s on 256 size blocks: 2076887 sm3's in 3.00s
+Doing sm3 for 3s on 1024 size blocks: 692473 sm3's in 3.00s
+Doing sm3 for 3s on 8192 size blocks: 96483 sm3's in 3.00s
+Doing sm3 for 3s on 16384 size blocks: 48703 sm3's in 3.00s
+type             16 bytes     64 bytes    256 bytes   1024 bytes   8192 bytes  16384 bytes
+sm3              32571.95k    87324.71k   177227.69k   236364.12k   263462.91k   265983.32k
+
+--- SM4 Cipher Performance ---
+type             16 bytes     64 bytes    256 bytes   1024 bytes   8192 bytes  16384 bytes
+
+========================================
+Part 3: Detailed SM2 Comparison
+========================================
+
+Fast Tongsuo - SM2 Detailed:
+You have chosen to measure elapsed time instead of user CPU time.
+Doing 256 bits sign CurveSM2's for 3s: 7213 256 bits CurveSM2 signs in 3.00s 
+Doing 256 bits verify CurveSM2's for 3s: 7681 256 bits CurveSM2 verify in 3.00s
+version: 3.0.3
+built on: Mon Dec 29 09:01:35 2025 UTC
+options: bn(64,64)
+compiler: gcc -fPIC -pthread -Wa,--noexecstack -Wall -O3 -O3 -DOPENSSL_USE_NODELETE -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DNDEBUG 
+CPUINFO: OPENSSL_armcap=0xbf
+                              sign    verify    sign/s verify/s
+ 256 bits SM2 (CurveSM2)   0.0004s   0.0004s   2404.3   2560.3
+
+========================================
+Summary
+========================================
+
+Standalone implementation uses custom optimized SM2P256 code
+Fast Tongsuo uses -O3 -march=native -mtune=native optimizations
+
+For detailed analysis, compare:
+  - SM2 sign/verify operations per second
+  - SM3 hash throughput (MB/s)
+  - SM4 encryption throughput (MB/s)
+

@@ -1,0 +1,22 @@
+gcc -Wall -O2 -fPIC -Iinclude -I. -DNO_UINT128 -DOPENSSL_NO_ERR -o test_benchmark tests/test_benchmark.c -L. -lstandalone_sm -levp_stubs -lsm3
+./test_benchmark
+=========================================
+   Standalone SM2/3/4 Benchmark Suite    
+=========================================
+
+Benchmarking SM3 (8KB blocks, 10000 loops)...
+  Time: 0.3069 s
+  Throughput: 254.59 MB/s
+
+Benchmarking SM4 Encrypt (8KB blocks, 10000 loops)...
+  Time: 0.9255 s
+  Throughput: 84.42 MB/s
+
+Benchmarking SM2 Key Generation (100 loops)...
+  Ops/sec: 14981.27
+Benchmarking SM2 Sign (100 loops)...
+  Ops/sec: 6897.03
+Benchmarking SM2 Verify (100 loops)...
+  Ops/sec: 4161.29
+
+Done.
